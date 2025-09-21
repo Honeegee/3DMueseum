@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Pinoy Museum - 3D Hall</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Times New Roman', serif;
+            background: #000;
+        }
+
+        #museum-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        #ui-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        #gallery-info {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 200;
+            display: none;
+            max-width: 400px;
+        }
+
+        #gallery-info h2 {
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        #gallery-info button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        #gallery-info button:hover {
+            background: #2980b9;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #3498db;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="museum-container">
+        <div id="loading">
+            <h2>Digital Pinoy Museum</h2>
+            <div class="loading-spinner"></div>
+            <p>Loading 3D Museum Hall...</p>
+        </div>
+
+        <div id="ui-overlay">
+            <h3>🏛️ Digital Pinoy Museum</h3>
+            <p><strong>Philippine Pop Culture 2000-2010</strong></p>
+            <p>"Welcome to our digital time machine"</p>
+        </div>
+
+        <div id="controls">
+            <p><strong>Controls:</strong></p>
+            <p>🖱️ Single click: Select galleries</p>
+            <p>🖱️ Double-click: Enter first-person mode</p>
+            <p>⌨️ WASD: Move around (in first-person)</p>
+            <p>📱 ESC: Exit first-person mode</p>
+            <p><em>Click here to enter first-person mode</em></p>
+        </div>
+
+        <div id="gallery-info">
+            <h2 id="gallery-title">Gallery Information</h2>
+            <p id="gallery-description">Gallery description will appear here</p>
+            <button onclick="enterSelectedGallery()">Enter Gallery</button>
+            <button onclick="closeGalleryInfo()">Close</button>
+        </div>
+
+        <!-- Crosshair for aiming -->
+        <div id="crosshair" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; z-index: 50; pointer-events: none;">
+            <div style="position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, 0.8); transform: translateY(-50%);"></div>
+            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.8); transform: translateX(-50%);"></div>
+        </div>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="museum3d.js"></script>
+</body>
+</html>

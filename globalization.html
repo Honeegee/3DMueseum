@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globalization Wing - Digital Pinoy Museum</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Times New Roman', serif;
+            background: #000;
+        }
+
+        #global-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        #ui-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            color: white;
+            background: rgba(243, 156, 18, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        #back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        #back-button:hover {
+            background: #e67e22;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f39c12;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="global-container">
+        <div id="loading">
+            <h2>Globalization Wing</h2>
+            <div class="loading-spinner"></div>
+            <p>Loading exhibits...</p>
+        </div>
+
+        <div id="ui-overlay">
+            <h3>🌍 Globalization Wing</h3>
+            <p><strong>The World Knocks on Our Doors</strong></p>
+            <p>2000-2010: How Filipinos transformed global culture into something uniquely ours</p>
+        </div>
+
+        <div id="controls">
+            <p><strong>Controls:</strong></p>
+            <p>🖱️ Mouse: Look around</p>
+            <p>⌨️ WASD: Move around</p>
+            <p>🔍 Click exhibits for details</p>
+        </div>
+
+        <button id="back-button" onclick="backToHall()">← Back to Main Hall</button>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="globalization.js"></script>
+</body>
+</html>
